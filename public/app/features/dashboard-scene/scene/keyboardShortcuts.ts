@@ -7,6 +7,7 @@ import { contextSrv } from 'app/core/services/context_srv';
 import { InspectTab } from 'app/features/inspector/types';
 import { AccessControlAction } from 'app/types/accessControl';
 
+import { getAppChromeService } from '../../../core/components/AppChrome/AppChromeService';
 import { shareDashboardType } from '../../dashboard/components/ShareModal/utils';
 import { PanelInspectDrawer } from '../inspect/PanelInspectDrawer';
 import { ShareDrawer } from '../sharing/ShareDrawer/ShareDrawer';
@@ -133,6 +134,13 @@ export function setupKeyboardShortcuts(scene: DashboardScene) {
   keybindings.addBinding({
     key: 'd r',
     onTrigger: () => sceneGraph.getTimeRange(scene).onRefresh(),
+  });
+
+  // Toggle kiosk mode (issue #96944 — was bound in legacy keybindingSrv but not
+  // wired through to the new dashboard-scene shortcut module).
+  keybindings.addBinding({
+    key: 'd k',
+    onTrigger: () => getAppChromeService()?.onToggleKioskMode(),
   });
 
   if (config.featureToggles.newTimeRangeZoomShortcuts) {

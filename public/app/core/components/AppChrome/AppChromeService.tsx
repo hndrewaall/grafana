@@ -31,6 +31,19 @@ export interface AppChromeState {
 export const DOCKED_LOCAL_STORAGE_KEY = 'grafana.navigation.docked';
 export const DOCKED_MENU_OPEN_LOCAL_STORAGE_KEY = 'grafana.navigation.open';
 
+// Module-level singleton accessor so non-React code (e.g. dashboard-scene
+// keyboard-shortcut setup, which runs outside the component tree) can reach
+// the AppChromeService without a hook. app.ts registers via setAppChromeService.
+let appChromeServiceSingleton: AppChromeService | undefined;
+
+export function setAppChromeService(service: AppChromeService) {
+  appChromeServiceSingleton = service;
+}
+
+export function getAppChromeService(): AppChromeService | undefined {
+  return appChromeServiceSingleton;
+}
+
 export class AppChromeService {
   searchBarStorageKey = 'SearchBar_Hidden';
   private currentRoute?: RouteDescriptor;
